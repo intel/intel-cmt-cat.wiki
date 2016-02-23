@@ -6,7 +6,6 @@
 
 * ####Monitor all events on cores 0 to 11:####
 `pqos -m all:0-11`
-`pqos -m :0-11`
 
 * ####Monitor LLC on cores 0, 2 and 6:####
 `pqos -m llc:0,2,6`

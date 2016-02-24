@@ -5,7 +5,8 @@
 ###Cache Monitoring Technology (CMT) usage:###
 
 * ####Monitor all events on cores 0 to 11:####
-`pqos -m all:0-11`
+`pqos -m all:0-11`  
+`pqos -m :0-11`
 
 * ####Monitor LLC on cores 0, 2 and 6:####
 `pqos -m llc:0,2,6`
@@ -40,7 +41,68 @@ Reclaims in-use RMID's.
 * ####Use current CDP settings and set COS 1 code and data bitmasks:####
 `pqos -S cdp-any -e "llc:1d=0xfff;llc:1c=0xfff00;"`
 
+* ####Show current CAT settings:####
+`pqos -s`  
+
 * ####Reset CAT:####
 Sets all COS to default (fill into all ways) and associates all cores with COS 0.  
 `pqos -R`
 
+
+##FAQ##
+
+####How do I know if my CPU supports CMT or CAT and what other features are supported?####
+If your CPU supports CAT/CMT, the `pqos -s -v`command will print the current CAT configuration. The `-v` option will print additional log information messages containing the following detected capabilities and LLC information: 
+ * CMT support
+ * CAT support
+ * CDP support
+ * CDP on/off
+ * Number of Classes of Service (COS)
+ * LLC size
+ * LLC way size
+ * Number of LLC ways
+ * Ways contention bitmask
+ * Process monitoring support
+ * Process monitoring supported events  
+
+The `-v`option can be replaced with `-V` to include more verbose debug log messages.  
+
+####When I try to run the utility I get the following error messages:####
+`WARN: Error opening file '/dev/cpu/0/msr'!`  
+`ERROR: CDP detection error!`  
+`ERROR: Fatal error encounter in CAT discovery!`  
+`ERROR: discover_capabilities() error 1`  
+`Error initializing PQoS library!`  
+
+This is usually seen when the utility is run without root privileges. Another possible cause is when the msr driver has not been auto-loaded.  
+For some modular kernels the driver may need to be loaded manually by running:  
+`modprobe msr`
+
+####When I try to start monitoring I get the following error messages:####
+`ERROR: IPC and/or LLC miss performance counters already in use!`  
+`Use -r option to start monitoring anyway.`  
+`Monitoring start error on core(s) 0, status 6`  
+
+This is a warning that another application may be using PMU counters to monitor resources. To force the PQoS utility to start monitoring anyway, add the `-r` option to the command.  
+Example: `pqos -r -p llc:34534` or `pqos -r -m :[0-47]`
+
+####When I try to compile the library I get the following error message:####
+`host_pidapi.c:46:30: fatal error: linux/perf_event.h:`  
+`No such file or directory compilation terminated.`  
+
+This occurs on Linux kernels that do not support Perf monitoring events. To compile the library without PID monitoring support, run:  
+`make all NO_PID_API=y`
+
+####When I try to monitor processes/tasks I get the following error message:####
+`PID 1 monitoring start error,status 1`  
+
+This is usually caused when the system is using a kernel that does not support PQoS Perf events such as:  
+* llc_occupancy - llc (LLC occupancy)
+* local_mb - mbl (Local Memory B/W)
+* total_mb - mbr (Used with MBL to calculate Remote Memory B/W)
+
+**NOTE:** Kernel version 4.1 or newer is required for PID monitoring.
+
+####Does CAT extend to kernel/ring 0 code?####
+**Q:** For example, if I have a kernel module run on a particular core, will it be limited to the LLC allocation for that particular core or are the limitations just for userspace applications?  
+**A:** Currently, the utility and library offer static CAT configuration. This means cores are assigned to classes of service and this configuration doesn't change when tasks are scheduled in and out on these cores. Consequently Linux kernel threads running on this core will be also affected. Depending on the application, this may be a good or a bad thing. There is work in progress to enable CAT configuration on task basis to address this gap.

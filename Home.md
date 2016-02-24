@@ -106,3 +106,29 @@ This is usually caused when the system is using a kernel that does not support P
 ####Does CAT extend to kernel/ring 0 code?####
 **Q:** For example, if I have a kernel module run on a particular core, will it be limited to the LLC allocation for that particular core or are the limitations just for userspace applications?  
 **A:** Currently, the utility and library offer static CAT configuration. This means cores are assigned to classes of service and this configuration doesn't change when tasks are scheduled in and out on these cores. Consequently Linux kernel threads running on this core will be also affected. Depending on the application, this may be a good or a bad thing. There is work in progress to enable CAT configuration on task basis to address this gap.
+
+
+####Can the portion of cache (i.e. number of cache ways) be changed dynamically?####
+Yes it can, user applications can modify COS bitmasks at runtime. However, currently CAT can only be managed through the MSR interface. The downside of the MSR interface is that the technologies can only be managed on logical core basis - no task or process tracking capability. There is work in progress to enable CAT configuration on task basis to address this gap.
+
+####Different bit masks for different cache sizes####
+One bit in a COS bitmask corresponds to one cache way. Cache way size can be calculated manually with (Total LLC size divided by number of ways). This information can also be retrieved from the utility by running `pqos -s -v` and looking for the following lines:  
+`...`  
+`INFO: LLC cache size 36700160 bytes, 20 ways`  
+`INFO: LLC cache way size 1835008 bytes`  
+`...`  
+**Note:** These lines will only be logged if CAT support is detected.
+
+####How fine-grained can the cache assignment be for each COS?####
+Each COS bitmask must have at least 2 contiguous bits set (i.e. 2 cache ways).   
+For example, for a CPU with 20MB of LLC and 20 cache ways, each way is ~1MB in size. In this case, at least 2MB of cache must be assigned to each COS, which can be incremented by 1MB thereafter.
+
+####Is there a limit for the number of COS on my system?####
+The number of classes of service is product dependent. To find out how many COS are supported by your product run 
+`pqos -s -v` and look for the CAT details message:  
+`...`  
+`INFO: CAT details: CDP support=1, CDP on=0, #COS=16, #ways=20, ways contention bit-mask 0xc0000`  
+`...`  
+In this example, the number of COS supported by the product is 16.  
+**Note:** These lines will only be logged if CAT support is detected.
+

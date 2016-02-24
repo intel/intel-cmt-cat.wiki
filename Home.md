@@ -2,7 +2,7 @@
 
 **NOTE:** _Must be run as root._
 
-###Cache Monitoring Technology (CMT) usage:###
+###Cache Monitoring Technology (CMT) and Memory B/W Monitoring (MBM) usage:###
 
 * ####Monitor all events on cores 0 to 11:####
 `pqos -m all:0-11`  
@@ -23,6 +23,23 @@
 * ####Reset Monitoring:####
 Reclaims in-use RMID's.  
 `pqos -r`
+
+####Example CMT/MBM usage scenario####
+A user has a host machine running 3 guest VM's with 3 cores assigned to each guest.  
+* VM0 - cores 0-2  
+* VM1 - cores 3-5  
+* VM2 - cores 6-8  
+
+To monitor all events (LLC occupancy, local and remote memory B/W) run:  
+`pqos -m "all:[0-2],[3-5],[6-8];"`  
+
+The output will look similar to the table below.   
+  
+| CORE | IPC  | MISSES | LLC[KB] | MBL[MB/s] | MBR[MB/s] |
+|------|------|--------|---------|-----------|-----------|
+| 0-2  | 0.47 | 39k    | 5645.0  | 258.3     | 2.3       |
+| 3-5  | 0.24 | 12k    | 2341.0  | 452.2     | 0.0       |
+| 6-8  | 0.28 | 16k    | 112.0   | 12.8      | 0.0       |  
 
 ***
 
@@ -48,6 +65,20 @@ Reclaims in-use RMID's.
 Sets all COS to default (fill into all ways) and associates all cores with COS 0.  
 `pqos -R`
 
+####Example CAT usage scenario####
+A user has a host machine running 3 guest VM's. Each guest is assigned 3 cores and a priority.  
+* VM0 - cores 0-2  (P5)
+* VM1 - cores 3-5  (P2)
+* VM2 - cores 6-8  (P1)
+
+As VM0 has the highest priority it will be assigned 8 exclusive LLC ways. VM1 and VM2 are relatively low priority so VM1 is assigned 6 ways and VM2 is assigned 4 ways, 2 of which will be shared.   
+ * First, set the 3 COS bitmasks for each VM:  
+`pqos -e "llc:1=0x00ff;llc:2=0x3f00;llc:3=0xf000;"`  
+
+ * Next, associate each COS with the cores where each VM is running:  
+`pqos -a "llc:1=0-2;llc:2=3-5;llc:3=6-8;"`  
+
+VM 0 now has exclusive access to 8 LLC ways, VM1 has exclusive access to 4 ways and shared access to 2 ways and VM2 has exclusive access to 2 ways and shared access to another 2 ways. All other cores have access to all other ways.
 
 ##FAQ##
 
@@ -131,4 +162,3 @@ The number of classes of service is product dependent. To find out how many COS 
 `...`  
 In this example, the number of COS supported by the product is 16.  
 **Note:** These lines will only be logged if CAT support is detected.
-

@@ -1,0 +1,82 @@
+##FAQ##
+
+####How do I know if my CPU supports CMT or CAT and what other features are supported?####
+If your CPU supports CAT/CMT, the `pqos -s -v`command will print the current CAT configuration. The `-v` option will print additional log information messages containing the following detected capabilities and LLC information: 
+ * CMT support
+ * CAT support
+ * CDP support
+ * CDP on/off
+ * Number of Classes of Service (COS)
+ * LLC size
+ * LLC way size
+ * Number of LLC ways
+ * Ways contention bitmask
+ * Process monitoring support
+ * Process monitoring supported events  
+
+The `-v`option can be replaced with `-V` to include more verbose debug log messages.  
+
+####When I try to run the utility I get the following error messages:####
+`WARN: Error opening file '/dev/cpu/0/msr'!`  
+`ERROR: CDP detection error!`  
+`ERROR: Fatal error encounter in CAT discovery!`  
+`ERROR: discover_capabilities() error 1`  
+`Error initializing PQoS library!`  
+
+This is usually seen when the utility is run without root privileges. Another possible cause is when the msr driver has not been auto-loaded.  
+For some modular kernels the driver may need to be loaded manually by running:  
+`modprobe msr`
+
+####When I try to start monitoring I get the following error messages:####
+`ERROR: IPC and/or LLC miss performance counters already in use!`  
+`Use -r option to start monitoring anyway.`  
+`Monitoring start error on core(s) 0, status 6`  
+
+This is a warning that another application may be using PMU counters to monitor resources. To force the PQoS utility to start monitoring anyway, add the `-r` option to the command.  
+Example: `pqos -r -p llc:34534` or `pqos -r -m :[0-47]`
+
+####When I try to compile the library I get the following error message:####
+`host_pidapi.c:46:30: fatal error: linux/perf_event.h:`  
+`No such file or directory compilation terminated.`  
+
+This occurs on Linux kernels that do not support Perf monitoring events. To compile the library without PID monitoring support, run:  
+`make all NO_PID_API=y`
+
+####When I try to monitor processes/tasks I get the following error message:####
+`PID 1 monitoring start error,status 1`  
+
+This is usually caused when the system is using a kernel that does not support PQoS Perf events such as:  
+* llc_occupancy - llc (LLC occupancy)
+* local_mb - mbl (Local Memory B/W)
+* total_mb - mbr (Used with MBL to calculate Remote Memory B/W)
+
+**NOTE:** Kernel version 4.1 or newer is required for PID monitoring.
+
+####Does CAT extend to kernel/ring 0 code?####
+**Q:** For example, if I have a kernel module run on a particular core, will it be limited to the LLC allocation for that particular core or are the limitations just for userspace applications?  
+**A:** Currently, the utility and library offer static CAT configuration. This means cores are assigned to classes of service and this configuration doesn't change when tasks are scheduled in and out on these cores. Consequently Linux kernel threads running on this core will be also affected. Depending on the application, this may be a good or a bad thing. There is work in progress to enable CAT configuration on task basis to address this gap.
+
+
+####Can the portion of cache (i.e. number of cache ways) be changed dynamically?####
+Yes it can, user applications can modify COS bitmasks at runtime. However, currently CAT can only be managed through the MSR interface. The downside of the MSR interface is that the technologies can only be managed on logical core basis - no task or process tracking capability. There is work in progress to enable CAT configuration on task basis to address this gap.
+
+####Different bit masks for different cache sizes####
+One bit in a COS bitmask corresponds to one cache way. Cache way size can be calculated manually with (Total LLC size divided by number of ways). This information can also be retrieved from the utility by running `pqos -s -v` and looking for the following lines:  
+`...`  
+`INFO: LLC cache size 36700160 bytes, 20 ways`  
+`INFO: LLC cache way size 1835008 bytes`  
+`...`  
+**Note:** These lines will only be logged if CAT support is detected.
+
+####How fine-grained can the cache assignment be for each COS?####
+Each COS bitmask must have at least 2 contiguous bits set (i.e. 2 cache ways).   
+For example, for a CPU with 20MB of LLC and 20 cache ways, each way is ~1MB in size. In this case, at least 2MB of cache must be assigned to each COS, which can be incremented by 1MB thereafter.
+
+####Is there a limit for the number of COS on my system?####
+The number of classes of service is product dependent. To find out how many COS are supported by your product run 
+`pqos -s -v` and look for the CAT details message:  
+`...`  
+`INFO: CAT details: CDP support=1, CDP on=0, #COS=16, #ways=20, ways contention bit-mask 0xc0000`  
+`...`  
+In this example, the number of COS supported by the product is 16.  
+**Note:** These lines will only be logged if CAT support is detected.

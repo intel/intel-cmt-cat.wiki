@@ -1,5 +1,3 @@
-##Useful Links##
-
 * Landing website:  
 https://www-ssl.intel.com/content/www/us/en/communications/cache-monitoring-cache-allocation-technologies.html
  

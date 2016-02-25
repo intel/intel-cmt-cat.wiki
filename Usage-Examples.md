@@ -31,13 +31,12 @@ A user has a host machine running 3 guest VM's with 3 cores assigned to each gue
 To monitor all events (LLC occupancy, local and remote memory B/W) run:  
 `pqos -m "all:[0-2],[3-5],[6-8];"`  
 
-The output will look similar to the table below.   
-  
-| CORE | IPC  | MISSES | LLC[KB] | MBL[MB/s] | MBR[MB/s] |
-|------|------|--------|---------|-----------|-----------|
-| 0-2  | 0.47 | 39k    | 5645.0  | 258.3     | 2.3       |
-| 3-5  | 0.24 | 12k    | 2341.0  | 452.2     | 0.0       |
-| 6-8  | 0.28 | 16k    | 112.0   | 12.8      | 0.0       |  
+The output will look like:   
+
+    CORE    IPC   MISSES    LLC[KB]  MBL[MB/s]  MBR[MB/s]    
+     0-2   0.28    7893k      383.2      901.2      430.8   
+     3-5   0.28      45k       25.3   361282.6       22.4   
+     6-8   0.26   89468k     6778.8    43904.3        4.3   
 
 ***
 

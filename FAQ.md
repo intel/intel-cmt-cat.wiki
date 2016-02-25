@@ -1,5 +1,3 @@
-##FAQ##
-
 ####How do I know if my CPU supports CMT or CAT and what other features are supported?####
 If your CPU supports CAT/CMT, the `pqos -s -v`command will print the current CAT configuration. The `-v` option will print additional log information messages containing the following detected capabilities and LLC information: 
  * CMT support

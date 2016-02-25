@@ -1,5 +1,3 @@
-##Usage Examples##
-
 **NOTE:** _Must be run as root._
 
 ###Cache Monitoring Technology (CMT) and Memory B/W Monitoring (MBM) usage:###

@@ -35,7 +35,7 @@ http://www.intel.com/content/www/us/en/communications/nfv-packet-processing-brie
 * Christos Kozyrakis et al, "Heracles: Improving Resource Efficiency at Scale":  
 http://csl.stanford.edu/~christos/publications/2015.heracles.isca.pdf   
 
-* Linuxcon Presentation   
+* Linuxcon Presentation:   
 http://events.linuxfoundation.org/sites/events/files/slides/Achieving%20QoS%20in%20Server%20Virtualization.pdf   
 
 ### Documentation

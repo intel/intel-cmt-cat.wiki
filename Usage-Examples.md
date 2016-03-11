@@ -31,7 +31,7 @@ A user has a host machine running 3 guest VM's with 3 cores assigned to each gue
 To monitor all events (LLC occupancy, local and remote memory B/W) run:  
 `pqos -m "all:[0-2],[3-5],[6-8];"`  
 
-The output will look like:   
+Console output:   
 
     CORE    IPC   MISSES    LLC[KB]  MBL[MB/s]  MBR[MB/s]    
      0-2   0.28    7893k      383.2      901.2      430.8   
@@ -44,6 +44,37 @@ The output will look like:
 
 * ####Set COS 1 to the first 4 cache ways and COS 2 to the next 8 cache ways:####
 `pqos -e "llc:1=0x000f;llc:2=0x0ff0;"`
+
+* ####Set COS 1 on all sockets, COS 2 on socket 0 and 1 and COS 3 on sockets 2 to 3:####
+`pqos -e "llc:1=0x000f;llc@0,1:2=0x0ff0;llc@2-3:3=0x3c"`     
+
+Console output for `pqos -s` to show current configuration:   
+
+    L3CA COS definitions for Socket 0:   
+        L3CA COS0 => MASK 0xfffff   
+        L3CA COS1 => MASK 0xf   
+        L3CA COS2 => MASK 0xff0   
+        L3CA COS3 => MASK 0xfffff   
+        ...   
+    L3CA COS definitions for Socket 1:   
+        L3CA COS0 => MASK 0xfffff   
+        L3CA COS1 => MASK 0xf   
+        L3CA COS2 => MASK 0xff0   
+        L3CA COS3 => MASK 0xfffff   
+        ...   
+    L3CA COS definitions for Socket 2:   
+        L3CA COS0 => MASK 0xfffff   
+        L3CA COS1 => MASK 0xf   
+        L3CA COS2 => MASK 0xfffff   
+        L3CA COS3 => MASK 0x3c   
+        ...   
+    L3CA COS definitions for Socket 3:   
+        L3CA COS0 => MASK 0xfffff   
+        L3CA COS1 => MASK 0xf   
+        L3CA COS2 => MASK 0xfffff   
+        L3CA COS3 => MASK 0x3c   
+        ...    
+
 
 * ####Associate cores 0, 2, and 6 to 10 with COS 1 and core 1 to COS 2:####
 `pqos -a "llc:1=0,2,6-10;llc:2=1;"`

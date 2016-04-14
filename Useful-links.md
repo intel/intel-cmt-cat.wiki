@@ -1,5 +1,13 @@
 ### General Information
 
+* Resource Director Technology (RDT) website:    
+http://www.intel.com/content/www/us/en/architecture-and-technology/resource-director-technology.html    
+This page contains information about CMT, CAT, MBM and CDP such as:
+  * Overviews & benefits of the technologies
+  * Software interfaces
+  * Use models & sample data
+  * Software support & tools
+
 * Landing website:  
 https://www-ssl.intel.com/content/www/us/en/communications/cache-monitoring-cache-allocation-technologies.html
  
@@ -7,18 +15,6 @@ https://www-ssl.intel.com/content/www/us/en/communications/cache-monitoring-cach
 https://01.org/packet-processing/cache-monitoring-technology-memory-bandwidth-monitoring-cache-allocation-technology-code-and-data
   
 ### Blogs   
-* Part 1: Introduction to CMT:   
-https://software.intel.com/en-us/blogs/2014/06/18/benefit-of-cache-monitoring  
- 
-* Part 2: Discussion of RMIDs and CMT Software Interfaces:   
-https://software.intel.com/en-us/blogs/2014/12/11/intel-s-cache-monitoring-technology-software-visible-interfaces  
-
-* Part 3: Use Models and Example Data:   
-https://software.intel.com/en-us/blogs/2014/12/11/intels-cache-monitoring-technology-use-models-and-data  
-
-* Part 4: Software Supports and Tools: Intel's Cache Monitoring Technology: Software Support and Tools:    
-https://software.intel.com/en-us/blogs/2014/12/11/intels-cache-monitoring-technology-software-support-and-tools  
-
 * Intel Platform Quality of Service and Cache Allocation Technology - Colin Ian King:  
 http://smackerelofopinion.blogspot.com/2015/11/intel-platform-shared-resource.html  
 
@@ -33,6 +29,9 @@ http://www.intel.com/content/www/us/en/communications/dpdk-nfv-mwc2015-demo.html
 
 * How PQoS (CMT, CAT specifically) enable the NFV vision:  
 http://www.intel.com/content/www/us/en/communications/nfv-packet-processing-brief.html  
+
+* Intel® Open Network Platform Release 2.1 Application Note on Resource Director Technology:   
+https://download.01.org/packet-processing/ONPS2.1/Intel_ONP_Release_2.1_Application_Note_on_RDT_Rev1.0.pdf    
 
 * Christos Kozyrakis et al, "Heracles: Improving Resource Efficiency at Scale":  
 http://csl.stanford.edu/~christos/publications/2015.heracles.isca.pdf   

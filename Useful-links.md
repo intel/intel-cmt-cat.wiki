@@ -1,6 +1,6 @@
 ### General Information
 
-* Resource Director Technology (RDT) website:    
+* Intel® Resource Director Technology (Intel® RDT) website:    
 http://www.intel.com/content/www/us/en/architecture-and-technology/resource-director-technology.html    
 This page contains information about CMT, CAT, MBM and CDP such as:
   * Overviews & benefits of the technologies

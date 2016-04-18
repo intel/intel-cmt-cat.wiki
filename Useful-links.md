@@ -49,7 +49,7 @@ https://code.facebook.com/posts/1711485769063510/facebook-s-new-front-end-server
 
 * HW/SW interface description is in SDM:  
 http://www.intel.com/content/www/us/en/processors/architectures-software-developer-manuals.html  
-Chapters 17.14 and 17.15, Volume 3b   
+Chapters 17.16 and 17.17, Volume 3b   
 
 ### Tools
 

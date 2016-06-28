@@ -45,6 +45,9 @@ https://code.facebook.com/posts/1711485769063510/facebook-s-new-front-end-server
 * Technology and Market Trends for the Data Centre:   
 ​http://lvalsan.web.cern.ch/lvalsan/presentations/ITTF/ITTF_Jan_2016/#/title
 
+* Ginseng: Market-Driven LLC Allocation:   
+https://www.usenix.org/conference/atc16/technical-sessions/presentation/funaro
+
 ### Documentation
 
 * HW/SW interface description is in SDM:  

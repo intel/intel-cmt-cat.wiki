@@ -79,12 +79,21 @@ Console output for `pqos -s` to show current configuration:
 * ####Associate cores 0, 2, and 6 to 10 with COS 1 and core 1 to COS 2:####
 `pqos -a "llc:1=0,2,6-10;llc:2=1;"`
 
-* ####Enable, disable CDP:####
+* ####Enable, disable L3 CDP (v0.1.5+): ####
+`pqos -R l3cdp-on`  
+`pqos -R l3cdp-off`  
+
+* ####Enable, disable L3 CDP (v0.1.4): ####
 `pqos -S cdp-on`  
 `pqos -S cdp-off`  
 
-* ####Use current CDP settings and set COS 1 code and data bitmasks:####
+* ####Use current L3 CDP settings and set COS 1 code and data bitmasks (v0.1.5+):####
+`pqos -e "llc:1d=0xfff;llc:1c=0xfff00;"`
+
+* ####Use current L3 CDP settings and set COS 1 code and data bitmasks (v0.1.4):####
 `pqos -S cdp-any -e "llc:1d=0xfff;llc:1c=0xfff00;"`
+or
+`pqos -e "llc:1d=0xfff;llc:1c=0xfff00;"`
 
 * ####Show current CAT settings:####
 `pqos -s`  

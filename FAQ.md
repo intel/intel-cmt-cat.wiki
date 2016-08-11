@@ -25,6 +25,18 @@ This is usually seen when the utility is run without root privileges. Another po
 For some modular kernels the driver may need to be loaded manually by running:  
 `modprobe msr`
 
+####When I try to run the utility I get the following error message:####
+`pqos: error while loading shared libraries: libpqos-0.1.5.so: cannot open shared object file: No such file or directory`
+
+This occurs when the library default installation directory is not included in the linker search path.   
+To add the path, as root (not with sudo), run:
+
+`# echo /usr/local/lib > /etc/ld.so.conf.d/<FILENAME>.conf`
+
+Then to update the linker cache run:
+
+`sudo ldconfig`
+
 ####When I try to start monitoring I get the following error messages:####
 `ERROR: IPC and/or LLC miss performance counters already in use!`  
 `Use -r option to start monitoring anyway.`  

@@ -90,3 +90,19 @@ The number of classes of service is product dependent. To find out how many COS 
 `...`  
 In this example, the number of COS supported by the product is 16.  
 **Note:** These lines will only be logged if CAT support is detected.
+
+####What Operating System's is the software packaged for?####
+| Linux Distribution | Release                         |
+|--------------------|---------------------------------|
+| Ubuntu             | 16.04 "The Xenial Xerus"        |
+|                    | 16.10 "The Yakkety Yak" (Devel) |
+| Debian             | 9 "Stretch" (Testing)           |
+|                    | "Sid" (Unstable)                |
+| Fedora             | 24/25/26 (Devel)                |
+|                    | EPEL 7                          |
+| CentOS             | 7                               |
+| OpenSuse           | 13                              |
+|                    | Leap 42                         |
+|                    | Tumbleweed                      |
+| SLES               | 11/12                           |
+| Clear Linux        | 5370 - latest                   |

@@ -106,3 +106,13 @@ In this example, the number of COS supported by the product is 16.
 |                    | Tumbleweed                      |
 | SLES               | 11/12                           |
 | Clear Linux        | 5370 - latest                   |
+
+####How do I install the package using a package manager?####
+To install using the "Advanced Package Tool", or apt do:    
+`$ sudo apt-get install intel-cmt-cat`   
+
+To install using the "Yellowdog Updater, Modified", or yum do:   
+`$ sudo yum install intel-cmt-cat`   
+
+To install using the "Dandified Yum", or dnf do:   
+`$ sudo dnf install intel-cmt-cat`      

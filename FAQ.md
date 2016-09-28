@@ -116,3 +116,27 @@ To install using the "Yellowdog Updater, Modified", or yum do:
 
 To install using the "Dandified Yum", or dnf do:   
 `$ sudo dnf install intel-cmt-cat`      
+
+####How do I build and install from a RPM Spec file?####
+Basic steps to build source and binary packages in your home directory are:    
+
+Create the rpmbuild directory structure:    
+`$ mkdir -p ~/rpmbuild/{BUILD,RPMS,SOURCES,SPECS,SRPMS}`   
+
+Next, download the intel-cmt-cat tar file and copy into ~/rpmbuild/SOURCES directory:    
+`$ wget https://github.com/01org/intel-cmt-cat/archive/(VERSION).tar.gz`   
+`$ cp ./(VERSION).tar.gz ~/rpmbuild/SOURCES`     
+
+To build, do:    
+`$ rpmbuild -ba path/to/intel-cmt-cat.spec`   
+
+To install, do:    
+`$ sudo rpm -i ~/rpmbuild/RPMS/x86_64/intel-cmt-cat-(VERSION).x86_64.rpm`     
+
+####How do I rebuild the package from a Source RPM file?####
+
+To rebuild the package from a SRPM file in your home directory, do:    
+`$ rpmbuild --rebuild path/to/intel-cmt-cat-(VERSION).src.rpm`   
+
+To install, do:    
+`$ sudo rpm -i ~/rpmbuild/RPMS/x86_64/intel-cmt-cat-(VERSION).x86_64.rpm`     

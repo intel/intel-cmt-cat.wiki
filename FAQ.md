@@ -118,7 +118,10 @@ To install using the "Dandified Yum", or dnf do:
 `$ sudo dnf install intel-cmt-cat`      
 
 ####How do I build and install from a RPM Spec file?####
-Basic steps to build source and binary packages in your home directory are:    
+**Note:** _RPM name has an OS extension so the final name will be OS dependent._    
+_The below examples are based on Linux CentOS._    
+
+Basic steps to build source and binary packages in your home directory:    
 
 Create the rpmbuild directory structure:    
 `$ rpmdev-setuptree`   
@@ -131,7 +134,7 @@ To build, do:
 `$ rpmbuild -ba path/to/intel-cmt-cat.spec`   
 
 To install, do:    
-`$ sudo rpm -i ~/rpmbuild/RPMS/x86_64/intel-cmt-cat-0.1.4.x86_64.rpm`     
+`$ sudo rpm -i ~/rpmbuild/RPMS/x86_64/intel-cmt-cat-0.1.4-3.el7.centos.x86_64.rpm`     
 
 ####How do I rebuild the package from a Source RPM file?####
 
@@ -139,4 +142,4 @@ To rebuild the package from a SRPM file in your home directory, do:
 `$ rpmbuild --rebuild path/to/intel-cmt-cat-0.1.4.src.rpm`   
 
 To install, do:    
-`$ sudo rpm -i ~/rpmbuild/RPMS/x86_64/intel-cmt-cat-(VERSION).x86_64.rpm`     
+`$ sudo rpm -i ~/rpmbuild/RPMS/x86_64/intel-cmt-cat-0.1.4-3.el7.centos.x86_64.rpm`     

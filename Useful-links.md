@@ -36,8 +36,14 @@ https://download.01.org/packet-processing/ONPS2.1/Intel_ONP_Release_2.1_Applicat
 * Christos Kozyrakis et al, "Heracles: Improving Resource Efficiency at Scale":  
 http://csl.stanford.edu/~christos/publications/2015.heracles.isca.pdf   
 
-* Linuxcon Presentation:   
+* Linuxcon "Achieving QoS in Server Virtualization":   
 http://events.linuxfoundation.org/sites/events/files/slides/Achieving%20QoS%20in%20Server%20Virtualization.pdf   
+
+* Linuxcon "Resource Allocation: Intel Resource Director Technology (RDT)":   
+https://lcccna2016.sched.org/event/7JWC/resource-allocation-intel-resource-director-technology-rdt-fenghua-yu-intel   
+
+* Linuxcon "CAT at Scale: Deploying Cache Isolation in a Mixed Workload Environment":   
+https://lcccna2016.sched.org/event/7JX1/cat-at-scale-deploying-cache-isolation-in-a-mixed-workload-environment-rohit-jnagal-david-lo-google   
 
 * Facebook's new front-end server design delivers on performance without sucking up power:   
 https://code.facebook.com/posts/1711485769063510/facebook-s-new-front-end-server-design-delivers-on-performance-without-sucking-up-power/

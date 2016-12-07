@@ -4,7 +4,7 @@
 As of Kernel 4.10 resctrl has been added. Resource Control works in a similar way to RDT CAT. It writes to MSR’s to enforce cache partitioning. When a new piece of code or data is scheduled to the cache, resctrl will write a partitioning configuration to the appropriate MSR. The scheduler will then check these MSR’s to ensure it is writing to the correct area of cache.
    
 ### 1.1.1	Resctrl structure
-Resource control is a mountable virtual file system located at /sys/fs/resctrl . Tov mount this system use the command:
+Resource control is a mountable virtual file system located at /sys/fs/resctrl . To mount this system use the command:
 
 	mount –t resctrl resctrl [-o cdp] /sys/fs/resctrl
 

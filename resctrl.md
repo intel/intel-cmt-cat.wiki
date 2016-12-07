@@ -134,11 +134,11 @@ schemata format is always:
     L2:<cache_id0>=<mask>;<cache_id1>=<mask>;...
 
 
-Figure 2 is a sequence diagram showing how to use rescrtl
+**Figure 2** is a sequence diagram showing how to use rescrtl
 
 ![Sequence Diagram of resctrl](https://cloud.githubusercontent.com/assets/20951952/20935813/32ee5a26-bbd8-11e6-8cdf-2ccedfeede9b.png)
 
-Figure 3 is a block diagram showing how to use resctrl
+**Figure 3** is a block diagram showing how to use resctrl
 
 ![resctrl new directory](https://cloud.githubusercontent.com/assets/20951952/20962391/07732d84-bc61-11e6-9db2-d20bf32de5f4.jpg) 
 

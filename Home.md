@@ -13,3 +13,4 @@ For more information, visit our other wiki pages:
 * [Usage Examples](https://github.com/01org/intel-cmt-cat/wiki/Usage-Examples)
 * [FAQ](https://github.com/01org/intel-cmt-cat/wiki/FAQ)
 * [Useful Links](https://github.com/01org/intel-cmt-cat/wiki/Useful-links)
+* [resctrl](https://github.com/01org/intel-cmt-cat/wiki/resctrl)

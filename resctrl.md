@@ -1,12 +1,12 @@
 # 1	Resource Control
 
 ## 1.1	resctrl
-As of Kernel 4.10 resctrl has been added. Resource Control works in a similar way to RDT CAT. It writes to MSR’s to enforce cache partitioning. When a new piece of code or data is scheduled to the cache, resctrl will write a partitioning configuration to the appropriate MSR. The scheduler will then check these MSR’s to ensure it is writing to the correct area of cache.
+As of Kernel 4.10 resctrl has been added. Resource Control works in a similar way to RDT CAT. It writes to MSR’s to enforce cache partitioning. When a new piece of code or data is scheduled to the cache, resctrl will write a partitioning configuration to the appropriate MSR. The scheduler will then check these MSR’s to ensure it is writing to the correct area of cache. This enforcement works on a per code, per task id and per process id (PID) basis. If you wish to use this before the release of kernel 4.10 you can download from here [kernel.googlesource x86/cache](https://kernel.googlesource.com/pub/scm/linux/kernel/git/tip/tip/+/x86/cache)
    
 ### 1.1.1	Resctrl structure
 Resource control is a mountable virtual file system located at /sys/fs/resctrl . To mount this system use the command:
 
-	mount –t resctrl resctrl [-o cdp] /sys/fs/resctrl
+	# mount –t resctrl resctrl [-o cdp] /sys/fs/resctrl
 
 When selected, the cdp mount option allows for code/data prioritization in L3 cache allocations. Once mounted, the default resource group and an info directory become visible. 
 
@@ -84,15 +84,15 @@ If a resource group is removed (rmdir) then the COS it was associated is freed u
 
 As explained earlier, the cpu file contains a mask of the cpu’s associated with this resource group. To edit this association simply echo the new mask into the cpu file. For example, if your system has four logical cores the mask for all four will be 1111 in binary or F in hex. To change the cpu association to 2 cores for COS 1 type the following commands.
 
-	mount –t resctrl resctrl [-o cdp] /sys/fs/resctrl
-	cd /sys/fs/resctrl
-	mkdir COS1
-	echo “3” > COS1/cpus
+	# mount –t resctrl resctrl [-o cdp] /sys/fs/resctrl
+	# cd /sys/fs/resctrl
+	# mkdir COS1
+	# echo “3” > COS1/cpus
 This will remove the cores associated with COS0 and associate them will COS1, so the files will look like the following.
 
-	cat cpu
+	# cat cpu
 		c
-	cat COS1/cpu
+	# cat COS1/cpu
 		3
 
 **Task file**
@@ -148,11 +148,11 @@ schemata format is always:
 
 On a two socket machine (one L3 cache per socket) with just four bits for cache bit masks
 
-    mount -t resctrl resctrl /sys/fs/resctrl
-    cd /sys/fs/resctrl
-    mkdir p0 p1
-    echo "L3:0=3;1=c" > /sys/fs/resctrl/p0/schemata
-    echo "L3:0=3;1=3" > /sys/fs/resctrl/p1/schemata
+    # mount -t resctrl resctrl /sys/fs/resctrl
+    # cd /sys/fs/resctrl
+    # mkdir p0 p1
+    # echo "L3:0=3;1=c" > /sys/fs/resctrl/p0/schemata
+    # echo "L3:0=3;1=3" > /sys/fs/resctrl/p1/schemata
 
 The default resource group is unmodified, so we have access to all parts of all caches (its schemata file reads "L3:0=f;1=f"). Tasks that are under the control of group "p0" may only allocate from the "lower" 50% on cache ID 0, and the "upper" 50% of cache ID 1. Tasks in group "p1" use the "lower" 50% of cache on both sockets.
 
@@ -162,57 +162,57 @@ The default resource group is unmodified, so we have access to all parts of all 
 
 Again two sockets, but this time with a more realistic 20-bit mask. Two real time tasks pid=1234 running on processor 0 and pid=5678 running on processor 1 on socket 0 on a 2-socket and dual core machine. To avoid noisy neighbors, each of the two real-time tasks exclusively occupies one quarter of L3 cache on socket 0.
 
-    mount -t resctrl resctrl /sys/fs/resctrl
-    cd /sys/fs/resctrl
+    # mount -t resctrl resctrl /sys/fs/resctrl
+    # cd /sys/fs/resctrl
 
 First we reset the schemata for the default group so that the "upper" 50% of the L3 cache on socket 0 cannot be used by ordinary tasks:
 
-    echo "L3:0=3ff;1=fffff" > schemata
+    # echo "L3:0=3ff;1=fffff" > schemata
 
 Next we make a resource group for our first real time task and give it access to the "top" 25% of the cache on socket 0.
 
-    mkdir p0
-    echo "L3:0=f8000;1=fffff" > p0/schemata
+    # mkdir p0
+    # echo "L3:0=f8000;1=fffff" > p0/schemata
 
 Finally we move our first real time task into this resource group. We also use taskset(1) to ensure the task always runs on a dedicated CPU on socket 0. Most uses of resource groups will also constrain which processors tasks run on.
 
-    echo 1234 > p0/tasks
-    taskset -cp 1 1234
+    # echo 1234 > p0/tasks
+    # taskset -cp 1 1234
 
 Ditto for the second real time task (with the remaining 25% of cache):
 
-    mkdir p1
-    echo "L3:0=7c00;1=fffff" > p1/schemata
-    echo 5678 > p1/tasks
-    taskset -cp 2 5678
+    # mkdir p1
+    # echo "L3:0=7c00;1=fffff" > p1/schemata
+    # echo 5678 > p1/tasks
+    # taskset -cp 2 5678
 
 
 **Example 3**
 
 A single socket system which has real-time tasks running on core 4-7 and non real-time workload assigned to core 0-3. The real-time tasks share text and data, so a per task association is not required and due to interaction with the kernel it's desired that the kernel on these cores shares L3 with the tasks.
 
-    mount -t resctrl resctrl /sys/fs/resctrl
-    cd /sys/fs/resctrl
+    # mount -t resctrl resctrl /sys/fs/resctrl
+    # cd /sys/fs/resctrl
 
 First we reset the schemata for the default group so that the "upper" 50% of the L3 cache on socket 0 cannot be used by ordinary tasks:
 
-    echo "L3:0=3ff" > schemata
+    # echo "L3:0=3ff" > schemata
 
 Next we make a resource group for our real time cores and give it access to the "top" 50% of the cache on socket 0.
 
-    mkdir p0
-    echo "L3:0=ffc00;" > p0/schemata
+    # mkdir p0
+    # echo "L3:0=ffc00;" > p0/schemata
 
 Finally we move core 4-7 over to the new group and make sure that the kernel and the tasks running there get 50% of the cache.
 
-    echo C0 > p0/cpus
+    # echo C0 > p0/cpus
 
 
 ### 1.1.3	How to debug resctrl using pqos
 
 Pqos and resctrl use the same MSR’s to perform CAT. This means that you can use pqos to review your resource allocation at a system level. Pqos can also be used to provide useful information on data needed for resctrl. For example, if you wish to know all the cache id for all cores you can use:
 
-    pqos –s –V
+    # pqos –s –V
   
 ![pqos-s-v](https://cloud.githubusercontent.com/assets/20951952/20962472/57463e3c-bc61-11e6-9bfa-4ec01a8be91d.png)
 

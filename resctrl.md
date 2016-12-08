@@ -138,7 +138,7 @@ schemata format is always:
 
 **Figure 2** is a sequence diagram showing how to use rescrtl
 
-![Sequence Diagram of resctrl](https://cloud.githubusercontent.com/assets/20951952/21011201/1f79a1a0-bd48-11e6-8706-0e42cec093bc.jpg)
+![Sequence Diagram of resctrl](https://cloud.githubusercontent.com/assets/20951952/21011465/4f6958a0-bd49-11e6-87d2-2e07827c9ee2.jpg)
 
 **Figure 3** is a block diagram showing how to use resctrl
 

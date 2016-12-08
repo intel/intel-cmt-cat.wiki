@@ -1,7 +1,9 @@
 # 1	Resource Control
 
 ## 1.1	resctrl
-As of Kernel 4.10 resctrl has been added. Resource Control works in a similar way to RDT CAT. It writes to MSR’s to enforce cache partitioning. When a new piece of code or data is scheduled to the cache, resctrl will write a partitioning configuration to the appropriate MSR. The scheduler will then check these MSR’s to ensure it is writing to the correct area of cache. This enforcement works on a per code, per task id and per process id (PID) basis. If you wish to use this before the release of kernel 4.10 you can download from here [kernel.googlesource x86/cache](https://kernel.googlesource.com/pub/scm/linux/kernel/git/tip/tip/+/x86/cache)
+Resource Control is a kernel interface for CPU resource allocation using Intel(R) Resource Director Technology. The resctrl interface is available in kernels 4.10 and newer. Currently, Resource Control supports L2 CAT, L3 CAT and L3 CDP which allow partitioning L2 and L3 cache on a per core/task basis. 
+
+If you wish to use this before the release of kernel 4.10 you can download from here [kernel.googlesource x86/cache](https://kernel.googlesource.com/pub/scm/linux/kernel/git/tip/tip/+/x86/cache)
    
 ### 1.1.1	Resctrl structure
 Resource control is a mountable virtual file system located at /sys/fs/resctrl . To mount this system use the command:

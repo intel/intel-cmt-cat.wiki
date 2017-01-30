@@ -116,3 +116,49 @@ As VM0 has the highest priority it will be assigned 8 exclusive LLC ways. VM1 an
 `pqos -a "llc:1=0-2;llc:2=3-5;llc:3=6-8;"`  
 
 VM 0 now has exclusive access to 8 LLC ways, VM1 has exclusive access to 4 ways and shared access to 2 ways and VM2 has exclusive access to 2 ways and shared access to another 2 ways. All other cores have access to all other ways.
+
+***
+
+###Memory Bandwidth Allocation (MBA) usage:###
+
+* ####Set COS 1 to 50% available and COS 2 to 70% available:####
+`pqos -e "mba:1=50;mba:2=70;"`
+
+* ####Set COS 1 on all sockets, COS 2 on socket 0 and 1 and COS 3 on sockets 2 to 3:####
+Note: MBA rounds numbers given to it.  
+`pqos -e "mba:1=80;mba@0,1:2=64;mba@2-3:3=85"`     
+
+Console output for `pqos -s` to show current configuration:   
+
+    L3CA/MBA COS definitions for Socket 0:   
+        MBA COS0 => 100% available   
+        MBA COS1 => 80%  available   
+        MBA COS2 => 60%  available   
+        MBA COS3 => 100% available   
+        ...   
+    L3CA/MBA COS definitions for Socket 1:   
+        MBA COS0 => 100% available   
+        MBA COS1 => 80%  available   
+        MBA COS2 => 60%  available   
+        MBA COS3 => 100%  available    
+        ...   
+    L3CA/MBA COS definitions for Socket 2:   
+        MBA COS0 => 100% available   
+        MBA COS1 => 80%  available   
+        MBA COS2 => 100%  available   
+        MBA COS3 => 90%  available 
+        ...   
+    L3CA/MBA COS definitions for Socket 3:   
+        MBA COS0 => 100% available   
+        MBA COS1 => 80%  available   
+        MBA COS2 => 100%  available   
+        MBA COS3 => 90%  available  
+        ...    
+
+
+* ####Show current MBA settings:####
+`pqos -s`  
+
+* ####Reset MBA:####
+Sets all COS to default and associates all cores with COS 0.  
+`pqos -R`

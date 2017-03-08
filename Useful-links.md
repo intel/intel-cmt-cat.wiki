@@ -22,7 +22,7 @@ http://smackerelofopinion.blogspot.com/2015/11/intel-platform-shared-resource.ht
 
 ### Publications/Presentations
 * Data Plane Development Kit Use Case with CMT/CAT:  
-http://www.intel.com/content/www/us/en/communications/increasing-platform-determinism-pqos-dpdk-white-paper.html   
+http://www.intel.com/content/dam/www/public/us/en/documents/white-papers/increasing-platform-determinism-pqos-dpdk-paper.pdf   
 
 * Data Plane Development Kit Demo at Mobile World Congress 2015:  
 http://www.intel.com/content/www/us/en/communications/dpdk-nfv-mwc2015-demo.html

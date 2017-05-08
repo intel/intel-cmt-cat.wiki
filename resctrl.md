@@ -5,7 +5,7 @@ Resource Control is a kernel interface for CPU resource allocation using Intel(R
 
 If you wish to use this before the release of kernel 4.10 you can download from here [kernel.googlesource x86/cache](https://kernel.googlesource.com/pub/scm/linux/kernel/git/tip/tip/+/x86/cache)
 
-Make sure you have set the appropriate kernel flag, this can be done in either the BIOS or the kernel .config file:
+Make sure you have set the appropriate kernel flag, this is done in the kernel .config file:
 
 	# Intel Resource Director Technology Allocation support (INTEL_RDT_A) [N/y/?] (NEW) y
    

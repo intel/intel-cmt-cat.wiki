@@ -4,6 +4,10 @@
 Resource Control is a kernel interface for CPU resource allocation using Intel(R) Resource Director Technology. The resctrl interface is available in kernels 4.10 and newer. Currently, Resource Control supports L2 CAT, L3 CAT and L3 CDP which allow partitioning L2 and L3 cache on a per core/task basis. 
 
 If you wish to use this before the release of kernel 4.10 you can download from here [kernel.googlesource x86/cache](https://kernel.googlesource.com/pub/scm/linux/kernel/git/tip/tip/+/x86/cache)
+
+Make sure you have set the appropriate kernel flag, this can be done in either the BIOS or the kernel .config file:
+
+	# Intel Resource Director Technology Allocation support (INTEL_RDT_A) [N/y/?] (NEW) y
    
 ### 1.1.1	Resctrl structure
 Resource control is a mountable virtual file system located at /sys/fs/resctrl . To mount this system use the command:

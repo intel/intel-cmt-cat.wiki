@@ -15,9 +15,6 @@
 * #### Monitor events on groups of cores (aggregate statistics):
 `pqos -m "all:[0-11];llc:[12,13,14];mbl:[15-17,20]"`
 
-* #### Monitor all events for PID's 43523, 43589 and 3245 to 3252:
-`pqos -p all:43523,43589,3245-3252`
-
 * #### Reset Monitoring:
 Reclaims in-use RMID's.  
 `pqos -r`
@@ -162,3 +159,18 @@ Console output for `pqos -s` to show current configuration:
 * #### Reset MBA:
 Sets all COS to default and associates all cores with COS 0.  
 `pqos -R`
+
+
+### Using the OS/Kernel interface (v1.0+):
+The library now has two interfaces for monitoring and allocation. The MSR (legacy) and the OS/Kernel interface.
+By default, the MSR interface is used by the library. To use the OS interface, add the -I option when running the application.
+
+* #### Monitor all events for PID's 43523, 43589 and 3245 to 3252:
+`pqos -I -p all:43523,43589,3245-3252`
+
+* #### Set COS 1 to the first 4 cache ways and COS 2 to the next 8 cache ways:
+`pqos -I -e "llc:1=0x000f;llc:2=0x0ff0;"`
+
+* #### Allocation reset:
+Sets all COS to default and associates all cores with COS 0.  
+`pqos -I -R`

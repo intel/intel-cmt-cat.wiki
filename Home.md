@@ -1,4 +1,4 @@
-###Welcome to the intel-cmt-cat wiki!###
+### Welcome to the intel-cmt-cat wiki!
 
 This software package provides basic support for Intel(R) Resource Director Technology: 
 Cache Monitoring Technology (CMT), Memory Bandwidth Monitoring (MBM), 

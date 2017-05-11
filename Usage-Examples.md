@@ -1,28 +1,28 @@
 **NOTE:** _Must be run as root._
 
-###Cache Monitoring Technology (CMT) and Memory B/W Monitoring (MBM) usage:###
+### Cache Monitoring Technology (CMT) and Memory B/W Monitoring (MBM) usage:
 
-* ####Monitor all events on cores 0 to 11:####
+* #### Monitor all events on cores 0 to 11:
 `pqos -m all:0-11`  
 `pqos -m :0-11`
 
-* ####Monitor LLC on cores 0, 2 and 6:####
+* #### Monitor LLC on cores 0, 2 and 6:
 `pqos -m llc:0,2,6`
 
-* ####Monitor local memory B/W on cores 0-2 and remote memory B/W on cores 3, 4 and 5:####
+* #### Monitor local memory B/W on cores 0-2 and remote memory B/W on cores 3, 4 and 5:
 `pqos -m "mbl:0-2;mbr:3,4,5"`
 
-* ####Monitor events on groups of cores (aggregate statistics):####
+* #### Monitor events on groups of cores (aggregate statistics):
 `pqos -m "all:[0-11];llc:[12,13,14];mbl:[15-17,20]"`
 
-* ####Monitor all events for PID's 43523, 43589 and 3245 to 3252:####
+* #### Monitor all events for PID's 43523, 43589 and 3245 to 3252:
 `pqos -p all:43523,43589,3245-3252`
 
-* ####Reset Monitoring:####
+* #### Reset Monitoring:
 Reclaims in-use RMID's.  
 `pqos -r`
 
-####Example CMT/MBM usage scenario####
+#### Example CMT/MBM usage scenario
 A user has a host machine running 3 guest VM's with 3 cores assigned to each guest.  
 * VM0 - cores 0-2  
 * VM1 - cores 3-5  
@@ -40,12 +40,12 @@ Console output:
 
 ***
 
-###Cache Allocation Technology (CAT) usage:###
+### Cache Allocation Technology (CAT) usage:
 
-* ####Set COS 1 to the first 4 cache ways and COS 2 to the next 8 cache ways:####
+* #### Set COS 1 to the first 4 cache ways and COS 2 to the next 8 cache ways:
 `pqos -e "llc:1=0x000f;llc:2=0x0ff0;"`
 
-* ####Set COS 1 on all sockets, COS 2 on socket 0 and 1 and COS 3 on sockets 2 to 3:####
+* #### Set COS 1 on all sockets, COS 2 on socket 0 and 1 and COS 3 on sockets 2 to 3:
 `pqos -e "llc:1=0x000f;llc@0,1:2=0x0ff0;llc@2-3:3=0x3c"`     
 
 Console output for `pqos -s` to show current configuration:   
@@ -76,33 +76,33 @@ Console output for `pqos -s` to show current configuration:
         ...    
 
 
-* ####Associate cores 0, 2, and 6 to 10 with COS 1 and core 1 to COS 2:####
+* #### Associate cores 0, 2, and 6 to 10 with COS 1 and core 1 to COS 2:
 `pqos -a "llc:1=0,2,6-10;llc:2=1;"`
 
-* ####Enable, disable L3 CDP (v0.1.5+): ####
+* #### Enable, disable L3 CDP (v0.1.5+):
 `pqos -R l3cdp-on`  
 `pqos -R l3cdp-off`  
 
-* ####Enable, disable L3 CDP (v0.1.4): ####
+* #### Enable, disable L3 CDP (v0.1.4):
 `pqos -S cdp-on`  
 `pqos -S cdp-off`  
 
-* ####Use current L3 CDP settings and set COS 1 code and data bitmasks (v0.1.5+):####
+* #### Use current L3 CDP settings and set COS 1 code and data bitmasks (v0.1.5+):
 `pqos -e "llc:1d=0xfff;llc:1c=0xfff00;"`
 
-* ####Use current L3 CDP settings and set COS 1 code and data bitmasks (v0.1.4):####
+* #### Use current L3 CDP settings and set COS 1 code and data bitmasks (v0.1.4):
 `pqos -S cdp-any -e "llc:1d=0xfff;llc:1c=0xfff00;"`
 or
 `pqos -e "llc:1d=0xfff;llc:1c=0xfff00;"`
 
-* ####Show current CAT settings:####
+* #### Show current CAT settings:
 `pqos -s`  
 
-* ####Reset CAT:####
+* #### Reset CAT:
 Sets all COS to default (fill into all ways) and associates all cores with COS 0.  
 `pqos -R`
 
-####Example CAT usage scenario####
+#### Example CAT usage scenario
 A user has a host machine running 3 guest VM's. Each guest is assigned 3 cores and a priority.  
 * VM0 - cores 0-2  (P5)
 * VM1 - cores 3-5  (P2)
@@ -119,12 +119,12 @@ VM 0 now has exclusive access to 8 LLC ways, VM1 has exclusive access to 4 ways 
 
 ***
 
-###Memory Bandwidth Allocation (MBA) usage:###
+### Memory Bandwidth Allocation (MBA) usage:
 
-* ####Set COS 1 to 50% available and COS 2 to 70% available:####
+* #### Set COS 1 to 50% available and COS 2 to 70% available:
 `pqos -e "mba:1=50;mba:2=70;"`
 
-* ####Set COS 1 on all sockets, COS 2 on socket 0 and 1 and COS 3 on sockets 2 to 3:####
+* #### Set COS 1 on all sockets, COS 2 on socket 0 and 1 and COS 3 on sockets 2 to 3:
 Note: MBA rounds numbers given to it.  
 `pqos -e "mba:1=80;mba@0,1:2=64;mba@2-3:3=85"`     
 
@@ -156,9 +156,9 @@ Console output for `pqos -s` to show current configuration:
         ...    
 
 
-* ####Show current MBA settings:####
+* #### Show current MBA settings:
 `pqos -s`  
 
-* ####Reset MBA:####
+* #### Reset MBA:
 Sets all COS to default and associates all cores with COS 0.  
 `pqos -R`

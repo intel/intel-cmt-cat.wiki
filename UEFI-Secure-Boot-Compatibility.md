@@ -58,7 +58,7 @@ Example:
 # /usr/src/linux-headers-X.X.X-X-generic/scripts/sign-file sha256 ../../MOK/MOK_private_key.priv ../../MOK/MOK_public_key.der msr.ko
 ```
 6. Insert the signed out-of-tree module   
-``` insmod ./msr.ko ```
+``` # insmod ./msr.ko ```
 
 **Note:** For kernels/distros (e.g. RHEL7.x) that have the generic MSR kernel module statically built into the kernel, a kernel rebuild is required after the modifications to the MSR module.
 

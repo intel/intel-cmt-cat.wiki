@@ -12,7 +12,7 @@ Make sure you have set the appropriate kernel flag, this is done in the kernel .
 ### 1.1.1	Resctrl structure
 Resource control is a mountable virtual file system located at /sys/fs/resctrl . To mount this system use the command:
 
-	# mount –t resctrl resctrl [-o cdp] /sys/fs/resctrl
+	# mount -t resctrl resctrl [-o cdp] /sys/fs/resctrl
 
 When selected, the cdp mount option allows for code/data prioritization in L3 cache allocations. Once mounted, the default resource group and an info directory become visible. 
 

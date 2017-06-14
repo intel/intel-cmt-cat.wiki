@@ -64,3 +64,6 @@ Chapters 17.16 and 17.17, Volume 3b
 
 * Intel PCM (latest version supports CMT and MBM):  
 https://software.intel.com/en-us/articles/intel-performance-counter-monitor   
+
+* Swan - an experimentation framework utilizing CMT, CAT and MBM:  
+https://github.com/intelsdi-x/swan

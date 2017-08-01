@@ -60,6 +60,9 @@ https://www.usenix.org/conference/atc16/technical-sessions/presentation/funaro
 http://www.intel.com/content/www/us/en/processors/architectures-software-developer-manuals.html  
 Chapters 17.16 and 17.17, Volume 3b   
 
+* Errata for Intel(R) Xeon(R) Processor Scalable Family:    
+https://www.intel.com/content/dam/www/public/us/en/documents/specification-updates/xeon-scalable-spec-update.pdf?asset=14615
+
 ### Tools
 
 * Intel PCM (latest version supports CMT and MBM):  

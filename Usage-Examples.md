@@ -1,6 +1,8 @@
+## 1. PQOS Usage Examples
+
 **NOTE:** _Must be run as root._
 
-### Cache Monitoring Technology (CMT) and Memory B/W Monitoring (MBM) usage:
+### 1.1 Cache Monitoring Technology (CMT) and Memory B/W Monitoring (MBM) usage:
 
 * #### Monitor all events on cores 0 to 11:
 `pqos -m all:0-11`  
@@ -37,7 +39,7 @@ Console output:
 
 ***
 
-### Cache Allocation Technology (CAT) usage:
+### 1.2 Cache Allocation Technology (CAT) usage:
 
 * #### Set COS 1 to the first 4 cache ways and COS 2 to the next 8 cache ways:
 `pqos -e "llc:1=0x000f;llc:2=0x0ff0;"`
@@ -116,7 +118,7 @@ VM 0 now has exclusive access to 8 LLC ways, VM1 has exclusive access to 4 ways 
 
 ***
 
-### Memory Bandwidth Allocation (MBA) usage:
+### 1.3 Memory Bandwidth Allocation (MBA) usage:
 
 * #### Set COS 1 to 50% available and COS 2 to 70% available:
 `pqos -e "mba:1=50;mba:2=70;"`
@@ -161,16 +163,186 @@ Sets all COS to default and associates all cores with COS 0.
 `pqos -R`
 
 
-### Using the OS/Kernel interface (v1.0+):
+### 1.4 Using the OS/Kernel interface (v1.0+):
 The library now has two interfaces for monitoring and allocation. The MSR (legacy) and the OS/Kernel interface.
 By default, the MSR interface is used by the library. To use the OS interface, add the -I option when running the application.
 
-* #### Monitor all events for PID's 43523, 43589 and 3245 to 3252:
-`pqos -I -p all:43523,43589,3245-3252`
+* #### Console output for `pqos -I -s` to show current configuration:
+
+	PID association information:
+
+		COS1 => (none)
+		COS2 => (none)
+		COS3 => (none)
+		COS4 => (none)
+		COS5 => (none)
+		COS6 => (none)
+		COS7 => (none)
+		COS8 => (none)
+		COS9 => (none)
+		COS10 => (none)
+		COS11 => (none)
+		COS12 => (none)
+		COS13 => (none)
+		COS14 => (none)
+		COS15 => (none)
+
+`pqos -I -V -s` shows also PID association information
+
+	PID association information:
+		COS0 => 1, 2, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 29,
+		30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 
+		56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 
+		82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106,
+		107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121...
+
+PIDs are associated by default with CAT class 0
+
+* #### Monitor all events for multiple PID's 116 and 119 to 121:
+`pqos -I -p all:116,119-121`
+
+	TIME 2017-08-17 14:35:03
+		PID   CORE    IPC   MISSES    LLC[KB]  MBL[MB/s]  MBR[MB/s]
+		116    N/A   0.00       0k        0.0        0.0        0.0
+		119    N/A   0.00       0k        0.0        0.0        0.0
+		120    N/A   0.00       0k        0.0        0.0        0.0
+		121    N/A   -nan       0k        0.0        0.0        0.0
+
 
 * #### Set COS 1 to the first 4 cache ways and COS 2 to the next 8 cache ways:
 `pqos -I -e "llc:1=0x000f;llc:2=0x0ff0;"`
 
+	sudo pqos -I -e "llc:1=0x000f;llc:2=0x0ff0;"
+	NOTE:  Mixed use of MSR and kernel interfaces to manage
+		CAT or CMT & MBM may lead to unexpected behavior.
+		SOCKET 0 L3CA COS1 => MASK 0xf
+		SOCKET 1 L3CA COS1 => MASK 0xf
+		SOCKET 0 L3CA COS2 => MASK 0xff0
+		SOCKET 1 L3CA COS2 => MASK 0xff0
+		Allocation configuration altered.
+
+* #### Associate cores 0, 2, 3, 4, 5, 6 with CAT class 0 and cores 1, 7 to 10 with class 1:
+`pqos -I -a "core:0=0,2,3,4,5,6;core:1=1,7-10;"` 
+
+	sudo pqos -I -s:	
+	Core information for socket 0:
+		Core 0, L2ID 0, L3ID 0 => COS0
+		Core 1, L2ID 1, L3ID 0 => COS1
+		Core 2, L2ID 2, L3ID 0 => COS0
+		Core 3, L2ID 3, L3ID 0 => COS0
+		Core 4, L2ID 4, L3ID 0 => COS0
+		Core 5, L2ID 5, L3ID 0 => COS0
+		Core 6, L2ID 6, L3ID 0 => COS0
+		Core 7, L2ID 8, L3ID 0 => COS1
+		Core 8, L2ID 9, L3ID 0 => COS1
+		Core 9, L2ID 10, L3ID 0 => COS1
+		Core 10, L2ID 11, L3ID 0 => COS1
+
+* #### Associate process ID 116 with CAT class 1 and process ID 121with class 2 (only V1.1+):
+
+`pqos -I -a "pid:1=116;pid:2=119-121;"`
+
+	sudo pqos -I -s:
+	PID association information:
+		COS1 => 116
+		COS2 => 119, 120, 121
+		COS3 => (none)
+		COS4 => (none)
+		COS5 => (none)
+		COS6 => (none)
+		COS7 => (none)
+		COS8 => (none)
+		COS9 => (none)
+		COS10 => (none)
+		COS11 => (none)
+		COS12 => (none)
+		COS13 => (none)
+		COS14 => (none)
+		COS15 => (none)
+
 * #### Allocation reset:
 Sets all COS to default and associates all cores with COS 0.  
 `pqos -I -R`
+
+### 1.4 Interface enforcement
+
+If you require system wide interface enforcement you can do so by setting the "RDT_IFACE" environment variable.
+
+* #### Set interface for only MSR use:
+Write RDT_IFACE=MSR in /etc/environment or sudo RDT_IFACE=MSR pqos -V -s   
+sudo RDT_IFACE=MSR pqos -I -V -s will not work:
+
+	NOTE:  Mixed use of MSR and kernel interfaces to manage  
+		CAT or CMT & MBM may lead to unexpected behavior.     
+		Interface initialization error!                                             
+		Your system has been restricted to use the MSR interface only!
+
+* #### Set interface for only OS use:
+Write RDT_IFACE=OS in /etc/environment or sudo RDT_IFACE=OS pqos -V -s 
+sudo RDT_IFACE=OS pqos -V -s will not work:
+
+	NOTE:  Mixed use of MSR and kernel interfaces to manage
+		CAT or CMT & MBM may lead to unexpected behavior.
+		Interface initialization error!
+		Your system has been restricted to use the OS interface only!
+		Error initializing PQoS library!
+
+## 2. rdtset Usage Examples
+
+The  rdtset tool provides support to set up the CAT (Cache Allocation Technology) and MBA (Memory Bandwidth Allocation)  capabilities for a task and set its CPU affinity. Current Intel(R) RDT allocation operations of the utility are based  on controlling MSR registers (via libpqos library). Class of service 0 (CLOS0) is assumed as default one. In command mode, rdtset forks and one process executes the command. Another process waits for the task to terminate and restores default allocation state by assigning cpu's back to CLOS0. This behavior is not in place in PID mode.
+
+Run "id" command on CPU 1 using four L3 cache-ways (mask 0xf), keeping sudo elevated privileges:
+`-t 'l3=0xf;cpu=1' -c 1 -k id`
+
+### 2.1 CAT/MBA configuration strings
+   
+* #### CPU 1 uses four L3 cache-ways (mask 0xf)
+`-t 'l3=0xf;cpu=1'`
+    
+* #### CPU 1 uses one L2 (mask 0x1) and four L3 (mask 0xf) cache-ways
+`-t 'l2=0x1;l3=0xf;cpu=1'`
+    
+* #### CPU 1 uses one L2 (mask 0x1) and four L3 (mask 0xf) cache-ways, CPU 2 uses one L2 (mask 0x1) and default number of L3 cache-ways, L2 cache-ways used by CPU 1 and 2 are overlapping
+`-t 'l2=0x1;l3=0xf;cpu=1' -t 'l2=0x1;cpu=2'`
+    
+* #### CPU 2 uses four L3 cache-ways (mask 0xf), CPUs 3-5 share four L3 cache-ways (mask 0xf0), L3 cache-ways used by CPU 2 and 3-4 are non-overlapping
+`-t 'l3=0xf;cpu=2' -t 'l3=0xf0;cpu=3,4,5'`
+    
+* #### CPUs 0-2 share four L3 cache-ways (mask 0xf), CPUs 3-5 share four L3 cache-ways (mask 0xf0), L3 cache-ways used by CPUs 0-2 and 3-5 are non-overlapping
+`-t 'l3=0xf;cpu=0-2' -t 'l3=0xf0;cpu=3,4,5'`
+    
+* #### On CDP enabled system, CPU 1 uses four L3 cache-ways for code (mask 0xf) and four L3 cache-ways for data (mask 0xf0), data and code L3 cache-ways are non-overlapping
+`-t 'l3=0xf,0xf0;cpu=1'`
+    
+* #### CPU 1 uses four L3 (mask 0xf) cache-ways and can utilize up to 50% of available memory bandwidth
+`-t 'mba=50;l3=0xf;cpu=1'`
+
+### 2.2 PID configuration strings:
+
+* #### Specified processes use four L3 cache-ways (mask 0xf)
+`-I -t 'l3=0xf' -p 23187,567-570`
+
+* #### Restrict memory B/W availability to 50% for the memtester application (using PID allocation)        
+`-I -t 'mba=50' -k memtester 10M`       
+
+### 2.3 CPUs configuration string:
+
+* #### CPUs 0,1,2,3,4,5 
+`-c 0-3,4,5`        
+
+### 2.4 RESET configuration string:
+
+* #### reset allocation for CPUs 0,1,2,3,4,5
+`-r 0-3,4,5`        
+
+### 2.5 RESET option:
+
+* #### Configure allocation and CPU affinity for BASH process
+`-t 'l3=0xf;cpu=0-2' -t 'l3=0xf0;cpu=3,4,5' -c 0-5 -p $BASHPID`
+        
+* #### Change allocation configuration of CPUs used by BASH process
+`-r 0-5 -t 'l3=0xff;cpu=0-5' -c 0-5 -p $BASHPID`
+
+* #### Reset allocation configuration of CPUs used by BASH process     
+`-r 0-5 -p $BASHPID`
+        

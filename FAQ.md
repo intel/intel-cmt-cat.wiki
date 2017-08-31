@@ -37,6 +37,15 @@ Then to update the linker cache run:
 
 `sudo ldconfig`
 
+#### When I try to run the utility I get the following error message:
+`sudo: pqos: command not found`   
+
+This occurs when the default installation directory has not been added to the secure path section in the sudoers file.   
+To fix this, open the sudoers file as root with:   
+`visudo`   
+and append the default installation path to the list of secure paths:   
+`Defaults    secure_path = /sbin:/bin:/usr/sbin:/usr/bin:/usr/local/bin`
+
 #### When I try to start monitoring I get the following error messages:
 `ERROR: IPC and/or LLC miss performance counters already in use!`  
 `Use -r option to start monitoring anyway.`  
@@ -44,13 +53,6 @@ Then to update the linker cache run:
 
 This is a warning that another application may be using PMU counters to monitor resources. To force the PQoS utility to start monitoring anyway, add the `-r` option to the command.  
 Example: `pqos -r -p llc:34534` or `pqos -r -m :[0-47]`
-
-#### When I try to compile the library I get the following error message:
-`host_pidapi.c:46:30: fatal error: linux/perf_event.h:`  
-`No such file or directory compilation terminated.`  
-
-This occurs on Linux kernels that do not support Perf monitoring events. To compile the library without PID monitoring support, run:  
-`make all NO_PID_API=y`
 
 #### When I try to monitor processes/tasks I get the following error message:
 `PID 1 monitoring start error,status 1`  

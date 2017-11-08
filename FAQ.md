@@ -1,5 +1,8 @@
 #### How do I know if my CPU supports CMT or CAT and what other features are supported?
-If your CPU supports CAT/CMT, the `pqos -s -v`command will print the current CAT configuration. The `-v` option will print additional log information messages containing the following detected capabilities and LLC information: 
+
+To display detected capabilities please use `-d` option or `-D` for more verbose output including cache information. Those options display capabilities supported via MSR (legacy) and the OS/Kernel interfaces.
+
+Or alternatively, if your CPU supports CAT/CMT, the `pqos -s -v`command will print the current CAT configuration. The `-v` option will print additional log information messages containing the following detected capabilities and LLC information: 
  * CMT support
  * CAT support
  * CDP support
@@ -12,7 +15,7 @@ If your CPU supports CAT/CMT, the `pqos -s -v`command will print the current CAT
  * Process monitoring support
  * Process monitoring supported events  
 
-The `-v`option can be replaced with `-V` to include more verbose debug log messages.  
+The `-v`option can be replaced with `-V` to include more verbose debug log messages.
 
 #### When I try to run the utility I get the following error messages:
 `WARN: Error opening file '/dev/cpu/0/msr'!`  

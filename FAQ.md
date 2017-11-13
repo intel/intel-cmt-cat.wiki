@@ -42,7 +42,7 @@ OS capabilities (Linux kernel 4.13.0-rc5)
             Num COS: 8
 ```
 
-Please also see next FAQ entry for another way (`-v` option) to display detected Intel® RDT capabilities and cache information.
+**Note:** The `pqos -s` command combined with the `-v` or `-V` option can also be used to display detected Intel® RDT capabilities and cache information. Please see the next FAQ below for more information.
 
 #### How to display current Intel® RDT configuration?
 To print the current Intel® RDT configuration, please use `pqos -s` command. 

@@ -1,20 +1,100 @@
-#### How do I know if my CPU supports CMT or CAT and what other features are supported?
+#### How to find Intel® RDT hardware and software capabilities?
+To display detected Intel® RDT capabilities please use `-d` option or `-D` for more verbose output including cache information. Those options display Intel® RDT capabilities supported via MSR (legacy) and the OS/Kernel interfaces.
 
-To display detected capabilities please use `-d` option or `-D` for more verbose output including cache information. Those options display capabilities supported via MSR (legacy) and the OS/Kernel interfaces.
+Example `pqos -d` command output:
 
-Or alternatively, if your CPU supports CAT/CMT, the `pqos -s -v`command will print the current CAT configuration. The `-v` option will print additional log information messages containing the following detected capabilities and LLC information: 
- * CMT support
- * CAT support
- * CDP support
- * CDP on/off
- * Number of Classes of Service (COS)
- * LLC size
- * LLC way size
- * Number of LLC ways
- * Ways contention bitmask
- * Process monitoring support
- * Process monitoring supported events  
+```
+Hardware capabilities
+    Monitoring
+        Cache Monitoring Technology (CMT) events:
+            LLC Occupancy (LLC)
+        Memory Bandwidth Monitoring (MBM) events:
+            Total Memory Bandwidth (TMEM)
+            Local Memory Bandwidth (LMEM)
+            Remote Memory Bandwidth (RMEM) (calculated)
+        PMU events:
+            Instructions/Clock (IPC)
+            LLC misses
+    Allocation
+        Cache Allocation Technology (CAT)
+            L3 CAT
+                CDP: disabled
+                Num COS: 16
+        Memory Bandwidth Allocation (MBA)
+            Num COS: 8
+OS capabilities (Linux kernel 4.13.0-rc5)
+    Monitoring
+        Cache Monitoring Technology (CMT) events:
+            LLC Occupancy (LLC)
+        Memory Bandwidth Monitoring (MBM) events:
+            Total Memory Bandwidth (TMEM)
+            Local Memory Bandwidth (LMEM)
+            Remote Memory Bandwidth (RMEM)
+        PMU events:
+            Instructions/Clock (IPC)
+            LLC misses
+    Allocation
+        Cache Allocation Technology (CAT)
+            L3 CAT
+                CDP: disabled
+                Num COS: 8
+        Memory Bandwidth Allocation (MBA)
+            Num COS: 8
+```
 
+Please also see next FAQ entry for another way (`-v` option) to display detected Intel® RDT capabilities and cache information.
+
+#### How to display current Intel® RDT configuration?
+To print the current Intel® RDT configuration, please use `pqos -s` command. 
+
+Example `pqos -s` command output:
+```
+L3CA/MBA COS definitions for Socket 0:
+    L3CA COS0 => MASK 0x7ff
+    L3CA COS1 => MASK 0x7ff
+…
+    L3CA COS14 => MASK 0x7ff
+    L3CA COS15 => MASK 0x7ff
+    MBA COS0 => 100% available
+    MBA COS1 => 100% available
+…
+    MBA COS6 => 100% available
+    MBA COS7 => 100% available
+Core information for socket 0:
+    Core 0, L2ID 0, L3ID 0 => COS0, RMID0
+    Core 1, L2ID 1, L3ID 0 => COS0, RMID0
+…
+    Core 46, L2ID 14, L3ID 0 => COS0, RMID0
+    Core 47, L2ID 15, L3ID 0 => COS0, RMID0
+```
+The `-v` option will print additional log information messages containing the detected Intel® RDT capabilities and cache information.
+
+Example `pqos –s -v` command output:
+```
+INFO: CACHE: type 1, level 1, max id sharing this cache 2 (1 bits)
+INFO: CACHE: type 2, level 1, max id sharing this cache 2 (1 bits)
+INFO: CACHE: type 3, level 2, max id sharing this cache 2 (1 bits)
+INFO: CACHE: type 3, level 3, max id sharing this cache 32 (5 bits)
+INFO: Monitoring capability detected
+INFO: CPUID.0x7.0: L3 CAT supported
+INFO: CDP is disabled
+INFO: L3 CAT details: CDP support=1, CDP on=0, #COS=16, #ways=11, ways contention bit-mask 0x600
+INFO: L3 CAT details: cache size 23068672 bytes, way size 2097152 bytes
+INFO: L3CA capability detected
+INFO: CPUID 0x10.0: L2 CAT not supported!
+INFO: L2CA capability not detected
+INFO: MBA details: #COS=8, linear, max=90, step=10
+INFO: MBA capability detected
+INFO: resctrl detected
+INFO: OS support for CMT detected
+INFO: OS support for L3 CAT detected
+INFO: OS support for MBA detected
+INFO: resctrl not mounted
+L3CA/MBA COS definitions for Socket 0:
+    L3CA COS0 => MASK 0x7ff
+    L3CA COS1 => MASK 0x7ff
+…
+```
 The `-v`option can be replaced with `-V` to include more verbose debug log messages.
 
 #### When I try to run the utility I get the following error messages:

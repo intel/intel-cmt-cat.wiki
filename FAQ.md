@@ -29,7 +29,7 @@ OS capabilities (Linux kernel 4.13.0-rc5)
         Memory Bandwidth Monitoring (MBM) events:
             Total Memory Bandwidth (TMEM)
             Local Memory Bandwidth (LMEM)
-            Remote Memory Bandwidth (RMEM)
+            Remote Memory Bandwidth (RMEM) (calculated)
         PMU events:
             Instructions/Clock (IPC)
             LLC misses

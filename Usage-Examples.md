@@ -200,15 +200,30 @@ PIDs are associated by default with CAT class 0
 
 * #### Monitor all events for multiple PID's 116 and 119 to 121:
 `pqos -I -p all:116,119-121`
-
-	TIME 2017-08-17 14:35:03
-		PID   CORE    IPC   MISSES    LLC[KB]  MBL[MB/s]  MBR[MB/s]
-		116    N/A   0.00       0k        0.0        0.0        0.0
-		119    N/A   0.00       0k        0.0        0.0        0.0
-		120    N/A   0.00       0k        0.0        0.0        0.0
-		121    N/A   -nan       0k        0.0        0.0        0.0
-
-
+```
+TIME 2017-08-17 14:35:03
+   PID   CORE    IPC   MISSES    LLC[KB]  MBL[MB/s]  MBR[MB/s]
+   116    N/A   1.82    2140k     1344.0        1.9        0.0
+   119    N/A   1.29     288k      704.0        2.2        0.0
+   120    N/A   2.16     657k      256.0        9.6        0.0
+   121    N/A   1.27     718k      192.0       63.4        0.0
+```
+* #### Monitor all events for top 10 most active (CPU utilizing) PIDs:
+`pqos -I -p`
+```
+TIME 2017-08-17 14:35:03
+   PID   CORE    IPC   MISSES    LLC[KB]  MBL[MB/s]  MBR[MB/s]
+  3013    N/A   1.82  562140k     1344.0        1.9        0.0
+  1580    N/A   1.29     288k      704.0        2.2        0.0
+  1668    N/A   2.16     657k      256.0        9.6        0.0
+  1685    N/A   1.27     718k      192.0       63.4        0.0
+   590    N/A   1.14       0k      160.0        0.0        0.0
+  1576    N/A   0.24       3k       32.0        0.1        0.0
+     8    N/A   0.53       3k       32.0        0.1        0.0
+    77    N/A   0.47       0k        0.0        0.0        0.0
+    10    N/A   0.48       0k        0.0        0.0        0.0
+  1687    N/A   0.44       0k        0.0        0.0        0.0
+```
 * #### Set COS 1 to the first 4 cache ways and COS 2 to the next 8 cache ways:
 `pqos -I -e "llc:1=0x000f;llc:2=0x0ff0;"`
 

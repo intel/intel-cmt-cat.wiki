@@ -48,10 +48,21 @@ The only dependencies of intel-cmt-cat is access to C and pthreads libraries and
 * without kernel extensions -  'msr'  kernel module
 * with kernel extensions - Intel(R) RDT extended Perf system call and Resctrl filesystem   
 
-Enable Intel(R) RDT support in:
-* kernel v4.10 - v4.13 with kernel configuration option **CONFIG_INTEL_RDT_A**
-* kernel v4.14+ with kernel configuration option **CONFIG_INTEL_RDT**   
-_No kernel configuration options required before v4.10._
+### Enabling Intel(R) RDT support in the Linux kernel
+
+Intel(R) RDT kernel support can be enabled using kernel configuration options.   
+For example:   
+* enable kernel v4.10 - v4.13 with configuration option **CONFIG_INTEL_RDT_A**
+* enable kernel v4.14+ with configuration option **CONFIG_INTEL_RDT**   
+* **Note:** _no kernel configuration options required before v4.10._
+
+Individual Intel(R) RDT features can be enabled/disabled by passing kernel command line parameters at boot.   
+   
+For example, to turn on CMT and turn off MBA, add the following to your kernel command line:   
+`rdt=cmt,!mba`   
+   
+The full list of parameters is:   
+`cmt, mbmtotal, mbmlocal, l3cat, l3cdp, l2cat, l2cdp, mba`    
 
 For more information, visit our other wiki pages:
 * [Usage Examples](https://github.com/01org/intel-cmt-cat/wiki/Usage-Examples)

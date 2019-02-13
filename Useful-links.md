@@ -8,17 +8,23 @@ This page contains information about CMT, CAT, MBM and CDP such as:
   * Use models & sample data
   * Software support & tools
 
-* Landing website:  
-https://www-ssl.intel.com/content/www/us/en/communications/cache-monitoring-cache-allocation-technologies.html
- 
+* Intel® RDT infrastructure white paper:  
+https://www.intel.com/content/dam/www/public/us/en/documents/white-papers/intel-rdt-infrastructure-paper.pdf
+
 * 01.org website:  
 https://01.org/packet-processing/cache-monitoring-technology-memory-bandwidth-monitoring-cache-allocation-technology-code-and-data
-  
+
+* Parameters in Linux kernel:  
+https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/Documentation/admin-guide/kernel-parameters.txt
+This page contains parameters available in Linux kernel to enable/disable RDT features.
+
 ### Blogs   
 * Intel Platform Quality of Service and Cache Allocation Technology - Colin Ian King:  
-http://smackerelofopinion.blogspot.com/2015/11/intel-platform-shared-resource.html  
+http://smackerelofopinion.blogspot.co.uk/2016/02/intep-platform-quality-of-service-and.html   
 
-* Intel Platform Shared Resource Monitoring and Cache Allocation Technology - Colin Ian King:   http://smackerelofopinion.blogspot.co.uk/2016/02/intep-platform-quality-of-service-and.html   
+
+* Intel Platform Shared Resource Monitoring and Cache Allocation Technology - Colin Ian King:  
+http://smackerelofopinion.blogspot.com/2015/11/intel-platform-shared-resource.html 
 
 ### Publications/Presentations
 * Data Plane Development Kit Use Case with CMT/CAT:  
@@ -49,7 +55,7 @@ https://lcccna2016.sched.org/event/7JX1/cat-at-scale-deploying-cache-isolation-i
 https://code.facebook.com/posts/1711485769063510/facebook-s-new-front-end-server-design-delivers-on-performance-without-sucking-up-power/
 
 * Technology and Market Trends for the Data Centre:   
-​http://lvalsan.web.cern.ch/lvalsan/presentations/ITTF/ITTF_Jan_2016/#/title
+http://lvalsan.web.cern.ch/lvalsan/presentations/ITTF/ITTF_Jan_2016/#/title
 
 * Ginseng: Market-Driven LLC Allocation:   
 https://www.usenix.org/conference/atc16/technical-sessions/presentation/funaro
@@ -62,6 +68,9 @@ Chapters 17.16 and 17.17, Volume 3b
 
 * Errata for Intel(R) Xeon(R) Processor Scalable Family:    
 https://www.intel.com/content/dam/www/public/us/en/documents/specification-updates/xeon-scalable-spec-update.pdf?asset=14615
+
+* Intel RDT support in Linux kernel:  
+https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/Documentation/x86/resctrl_ui.txt
 
 ### Tools
 

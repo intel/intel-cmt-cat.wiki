@@ -1,12 +1,26 @@
-### General Information
-
-* Intel® Resource Director Technology (Intel® RDT) website:    
+### Intel® Resource Director Technology (Intel® RDT):    
 http://www.intel.com/content/www/us/en/architecture-and-technology/resource-director-technology.html    
-This page contains information about CMT, CAT, MBM and CDP such as:
+This page contains information about CMT, CAT, CDP, MBM and MBA such as:
   * Overviews & benefits of the technologies
   * Software interfaces
   * Use models & sample data
   * Software support & tools
+
+### ![](https://user-images.githubusercontent.com/41051059/55413045-78000780-5560-11e9-924d-93eafafbed75.PNG)2<sup>nd</sup> generation Intel® Xeon® Scalable processors
+  
+* Introduction to Intel® MBA
+https://software.intel.com/en-us/introduction-to-memory-bandwidth-allocation
+
+* Intel® MBA Article
+https://software.intel.com/en-us/use-intel-resource-director-technology-to-allocate-memory-bandwidth
+
+* Intel® CAT Article
+https://software.intel.com/en-us/use-intel-resource-director-technology-to-allocate-last-level-cache-llc
+
+* Intel® RDT errata on 2<sup>nd</sup> generation Intel® Xeon® Scalable processors with lab data:  
+https://software.intel.com/en-us/intel-resource-director-technology-rdt-reference-manual
+
+### More useful links
 
 * Intel® RDT infrastructure white paper:  
 https://www.intel.com/content/dam/www/public/us/en/documents/white-papers/intel-rdt-infrastructure-paper.pdf

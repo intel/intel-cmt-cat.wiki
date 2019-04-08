@@ -17,6 +17,9 @@ https://software.intel.com/en-us/use-intel-resource-director-technology-to-alloc
 * Intel® CAT Article
 https://software.intel.com/en-us/use-intel-resource-director-technology-to-allocate-last-level-cache-llc
 
+* Intel® RDT in Telco/Cloud Enablement  
+https://builders.intel.com/docs/networkbuilders/telco-cloud-enablement-for-2nd-generation-intel-xeon-scalable-platform-intel-resource-director-technology.pdf
+
 * Intel® RDT errata on 2<sup>nd</sup> generation Intel® Xeon® Scalable processors with lab data:  
 https://software.intel.com/en-us/intel-resource-director-technology-rdt-reference-manual
 

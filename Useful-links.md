@@ -6,7 +6,7 @@ This page contains information about CMT, CAT, CDP, MBM and MBA such as:
   * Use models & sample data
   * Software support & tools
 
-### ![](https://user-images.githubusercontent.com/41051059/55413045-78000780-5560-11e9-924d-93eafafbed75.PNG)2<sup>nd</sup> generation Intel® Xeon® Scalable processors
+### 2<sup>nd</sup> generation Intel® Xeon® Scalable processors
   
 * Introduction to Intel® MBA
 https://software.intel.com/en-us/introduction-to-memory-bandwidth-allocation

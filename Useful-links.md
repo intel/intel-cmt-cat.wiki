@@ -87,7 +87,7 @@ Chapters 17.16 and 17.17, Volume 3b
 https://www.intel.com/content/dam/www/public/us/en/documents/specification-updates/xeon-scalable-spec-update.pdf?asset=14615
 
 * Intel RDT support in Linux kernel:  
-https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/Documentation/x86/resctrl_ui.txt
+https://www.kernel.org/doc/Documentation/x86/resctrl_ui.txt
 
 ### Tools
 

@@ -208,7 +208,7 @@ For example:
 It will set the cap (maximum level) to 4000 MB/s of memory bandwidth for
 COS 1.
 ```
-$ sudo pqos -I -e 'mba\_max:1=4000'
+$ sudo pqos -I -e 'mba_max:1=4000'
 
 NOTE: Mixed use of MSR and kernel interfaces to manage  
 CAT or CMT & MBM may lead to unexpected behavior.  

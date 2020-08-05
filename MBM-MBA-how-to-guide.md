@@ -186,7 +186,7 @@ together with MBM to dynamically adjust memory bandwidth to the level
 specified by MBM in MB/s. Please note that the operating system must
 support MBA CTRL. To check if your environment is able to use MBA CTRL,
 please refer
-tohttps://github.com/intel/intel-cmt-cat/wiki\#os-interface-feature-support.
+to https://github.com/intel/intel-cmt-cat/wiki\#os-interface-feature-support.
 It works only on OS interface.
 
 It requires resctrl mounted with mba\_MBps flag. It can be also enabled

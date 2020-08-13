@@ -77,6 +77,9 @@ http://lvalsan.web.cern.ch/lvalsan/presentations/ITTF/ITTF_Jan_2016/#/title
 * Ginseng: Market-Driven LLC Allocation:   
 https://www.usenix.org/conference/atc16/technical-sessions/presentation/funaro
 
+* Performance evaluation of cache allocation technology for NFV noisy neighbor mitigation:   
+https://ieeexplore.ieee.org/document/8004214
+
 ### Documentation
 
 * HW/SW interface description is in SDM:  

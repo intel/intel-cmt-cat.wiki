@@ -100,5 +100,8 @@ https://www.kernel.org/doc/Documentation/x86/resctrl_ui.txt
 * Intel PCM (latest version supports CMT and MBM):  
 https://software.intel.com/en-us/articles/intel-performance-counter-monitor   
 
+* Intel® VTune™ Profiler Performance Analysis Cookbook:  
+https://software.intel.com/content/www/us/en/develop/documentation/vtune-cookbook/top/methodologies/effective-utilization-of-intel-data-direct-i-o-technology.html
+
 * Swan - an experimentation framework utilizing CMT, CAT and MBM:  
 https://github.com/intelsdi-x/swan

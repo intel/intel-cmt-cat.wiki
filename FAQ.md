@@ -228,3 +228,41 @@ To rebuild the package from a SRPM file in your home directory, do:
 
 To install, do:    
 `$ sudo rpm -i ~/rpmbuild/RPMS/x86_64/intel-cmt-cat-0.1.4-3.el7.centos.x86_64.rpm`     
+
+#### How to install libpqos Python wrapper?  
+
+If you would like to install Python wrapper as a dependency in your application
+and you are using `Pipfile` for specifying dependencies, use the following code:  
+
+```
+[packages]  
+...your dependencies here...  
+
+[packages.pqos]  
+editable = true  
+path = "path-to-intel-cmt-cat/lib/python"
+```
+
+Alternatively, you may use the following commands:  
+
+```
+cd path-to-intel-cmt-cat/lib/python   
+python -m pip wheel --wheel-dir=/tmp .   
+python -m pip install --no-index --find-links=/tmp pqos  
+rm -rf /tmp/pqos*.whl
+```
+
+Note: use `python3` instead of `python` in above commands if your system runs Python 2.x under `python` command.  
+You may also use `python` specific to your Python environment created by `virtualenv`.  
+
+
+#### How to run a Python script that uses libpqos Python wrapper?  
+
+Python wrapper for libpqos requires built version of libpqos.  
+If libpqos is installed in system, Python wrapper will find it.  
+
+Alternatively, if the library is not installed in the system or you would like to use a different version of the library,  
+Python wrapper can look for the library in a directory specified by `LD_LIBRARY_PATH` environment variable,  
+for example:  
+
+`LD_LIBRARY_PATH=./intel-cmt-cat/lib python my_script.py`  

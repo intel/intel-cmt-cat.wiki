@@ -77,11 +77,14 @@ http://lvalsan.web.cern.ch/lvalsan/presentations/ITTF/ITTF_Jan_2016/#/title
 * Ginseng: Market-Driven LLC Allocation:   
 https://www.usenix.org/conference/atc16/technical-sessions/presentation/funaro
 
-* Performance evaluation of cache allocation technology for NFV noisy neighbor mitigation:   
+* IEEE "Performance evaluation of cache allocation technology for NFV noisy neighbor mitigation":   
 https://ieeexplore.ieee.org/document/8004214
 
-* An Integrated Instrumentation and Insights Framework for Holistic 5G Slice Assurance:   
+* IEEE "An Integrated Instrumentation and Insights Framework for Holistic 5G Slice Assurance":   
 https://ieeexplore.ieee.org/document/9165431
+
+* IEEE “Resource Tuning for Energy Efficient Slicing”:   
+https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=9385531
 
 ### Documentation
 

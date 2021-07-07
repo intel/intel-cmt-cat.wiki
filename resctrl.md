@@ -1,5 +1,5 @@
 # 1	Resource Control
-This document describes how to use L3 CAT, L2 CAT and presents an overview of resctrl filesystem’s structure. For more detailed information regarding resctrl interface please read [resctrl_ui.txt from Linux documentation](https://github.com/torvalds/linux/blob/master/Documentation/x86/resctrl_ui.txt).
+This document describes how to use L3 CAT, L2 CAT and presents an overview of resctrl filesystem’s structure. For more detailed information regarding resctrl interface please read [resctrl_ui.txt from Linux documentation](https://www.kernel.org/doc/html/v5.11/x86/resctrl.html).
 
 ## 1.1	Resctrl
 Resource Control (resctrl) is a kernel interface for CPU resource allocation using Intel(R) Resource Director Technology. The resctrl interface is available in kernels 4.10 and newer. Currently, Resource Control supports L2 CAT, L3 CAT and L3 CDP which allows partitioning L2 and L3 cache on a per core/task basis. It also supports MBA, the maximum bandwidth can be specified in percentage or in megabytes per second (with an optional mba_MBps flag).

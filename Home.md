@@ -58,6 +58,7 @@ Intel(R) RDT kernel support can be enabled using kernel configuration options.
 For example:   
 * enable kernel v4.10 - v4.13 with configuration option **CONFIG_INTEL_RDT_A**
 * enable kernel v4.14+ with configuration option **CONFIG_INTEL_RDT**   
+* enable kernel v5.0+ with configuration option **CONFIG_X86_CPU_RESCTRL**   
 * **Note:** _no kernel configuration options required before v4.10._
 
 Individual Intel(R) RDT features can be enabled/disabled by passing kernel command line parameters at boot.   

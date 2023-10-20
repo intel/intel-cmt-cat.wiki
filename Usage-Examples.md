@@ -387,8 +387,19 @@ If automatic detection is selected and "RDT_IFACE" environment variable is set, 
 If "RDT_IFACE" environment variable is no set, then:
 
 1. When run pqos with ```--iface auto``` and resctrl is supported, then os interface will be used.
-2. When run pqos with ```--iface auto``` and resctrl is not supported, then msr interface will be used.
+2. When run pqos with ```--iface auto``` and resctrl is not supported, then msr interface will be used.   
 
+### 1.8 Using model-specific non-architectural features
+
+In order to detect and use model-specific non-architectural RDT features, set the "RDT_PROBE_MSR" environment variable when using the utilities with the MSR interface selected.
+
+```
+sudo RDT_IFACE=MSR RDT_PROBE_MSR=1 pqos -V -s
+```
+or
+```
+sudo RDT_PROBE_MSR=1 pqos --iface msr -V -s
+```
 
 ## 2. rdtset Usage Examples
 

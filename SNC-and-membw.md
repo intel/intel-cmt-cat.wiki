@@ -50,8 +50,8 @@ from SNC domains 0 and 1 and then run membw against each of those. Let's choose 
 SNC 0 and core 32 from SNC-1 (notice that binding memory allocation to both SNC domain 0 and 1
 won't render to population more than 160MiB, that is addresses allocated on the local SNC domain):
 
-$ cache-qos-source/tools/membw# numactl --membind=0,1 ./membw -c 4 -b 2400 –write
-$ cache-qos-source/tools/membw# numactl --membind=0,1 ./membw -c 32 -b 2400 --write
+cache-qos-source/tools/membw$ numactl --membind=0,1 ./membw -c 4 -b 2400 –write
+cache-qos-source/tools/membw$ numactl --membind=0,1 ./membw -c 32 -b 2400 --write
 
 Measure the cache occupancy on the cores under load:
 

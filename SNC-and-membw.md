@@ -22,26 +22,23 @@ Example of membw usage for 100% cache population in presence of SNC-2
 
 System configuration excerpts obtained with lspcu:
 
-CPU(s):                  256
-
-  On-line CPU(s) list:   0-255
-
-Vendor ID:               GenuineIntel
-    Thread(s) per core:  2
-    Core(s) per socket:  64
-    Socket(s):           2
-Caches (sum of all):
-  L1d:                   6 MiB (128 instances)
-  L1i:                   4 MiB (128 instances)
-  L2:                    256 MiB (128 instances)
-  L3:                    640 MiB (2 instances)
-NUMA:
-  NUMA node(s):          4
-  NUMA node0 CPU(s):     0-31,128-159
-  NUMA node1 CPU(s):     32-63,160-191
-  NUMA node2 CPU(s):     64-95,192-223
-  NUMA node3 CPU(s):     96-127,224-255
-
+    CPU(s):                  256
+      On-line CPU(s) list:   0-255
+    Vendor ID:               GenuineIntel
+        Thread(s) per core:  2
+        Core(s) per socket:  64
+        Socket(s):           2
+    Caches (sum of all):
+      L1d:                   6 MiB (128 instances)
+      L1i:                   4 MiB (128 instances)
+      L2:                    256 MiB (128 instances)
+      L3:                    640 MiB (2 instances)
+    NUMA:
+      NUMA node(s):          4
+      NUMA node0 CPU(s):     0-31,128-159
+      NUMA node1 CPU(s):     32-63,160-191
+      NUMA node2 CPU(s):     64-95,192-223
+      NUMA node3 CPU(s):     96-127,224-255
 
 The test system is a 2 socket system, with 256 logical CPUs total or 128 per socket.
 Let's consider socket 0. It contains 2 NUMA nodes 0 and 1, that is, SNC-Domanins 0 and 1.
@@ -52,13 +49,14 @@ from SNC domains 0 and 1 and then run membw against each of those. Let's choose 
 SNC 0 and core 32 from SNC-1 (notice that binding memory allocation to both SNC domain 0 and 1
 won't render to population more than 160MiB, that is addresses allocated on the local SNC domain):
 
-cache-qos-source/tools/membw$ numactl --membind=0,1 ./membw -c 4 -b 2400 –write
+`cache-qos-source/tools/membw$ numactl --membind=0,1 ./membw -c 4 -b 2400 –write`
 
-cache-qos-source/tools/membw$ numactl --membind=0,1 ./membw -c 32 -b 2400 --write
+`cache-qos-source/tools/membw$ numactl --membind=0,1 ./membw -c 32 -b 2400 --write`
 
 Measure the cache occupancy on the cores under load:
 
-$ LD_LIBRARY_PATH=lib cache-qos-source/pqos/pqos --iface=msr -r snc-total -m llc:4,32
+`$ LD_LIBRARY_PATH=lib cache-qos-source/pqos/pqos --iface=msr -r snc-total -m llc:4,32`
 
 The command will show 160Mib cache occupancy for each of the cores: 4 and 32
+
 Summing up the values gives us ~100% cache occupation in SNC-total mode (The socket cache size is 320Mib in this machine).

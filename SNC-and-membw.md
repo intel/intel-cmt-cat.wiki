@@ -23,7 +23,9 @@ Example of membw usage for 100% cache population in presence of SNC-2
 System configuration excerpts obtained with lspcu:
 
 CPU(s):                  256
+
   On-line CPU(s) list:   0-255
+
 Vendor ID:               GenuineIntel
     Thread(s) per core:  2
     Core(s) per socket:  64

@@ -1,7 +1,7 @@
 ## Summary
 
 Heterogeneous Alder Lake and upcoming hybrid systems, that is containing both P-cores and E-cores, running Linux with kernel support for Resource Control (CONFIG_X86_CPU_RESCTRL) may experience reduced performance for applications running on the efficient cores (E-cores). This is a result of the L2 cache resource being configured in a manner that does not make full use of the total L2 cache available.
-The same is true for usage of pqos tool with both OS and MSR interfaces.
+The same is true for usage of the current version of pqos tool with both OS and MSR interfaces.
 
 ## Problem Statement
 

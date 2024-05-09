@@ -20,15 +20,6 @@ The above values assume the initial probe of CPUID to obtain the capacity bitmas
 
 It is possible that CPUID may be issued from an E-core, resulting in a CBM length of 0xFFFF. Since it is not possible to program a CBM value of 0xFFFF to a P-core (whose max value is 0x3FF), this will result in an unchecked MSR access error being recorded in the kernel’s log messages.
 
-## SKUs Impacted
-
-Resource Control will only reinitialize L2 CBM registers when L2 CAT is detected via CPUID. The following SKUs enable L2 CAT detection via CPUID and are heterogeneous:
-
-	12th Gen Intel(R) Core(TM) i9-12900E
-	12th Gen Intel(R) Core(TM) i7-12700E
-
-Note: It is possible to encounter this behavior on Alder Lake systems using SKUs other than the ones above.
-
 ## Mitigations
 
 There are multiple options for restoring full use of the L2 cache for the E-cores. 

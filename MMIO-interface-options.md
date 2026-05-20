@@ -1,6 +1,6 @@
 # Introduction
 
-This document describes usage of RDT Architecture Specification features in the RDT Utility (PQoS) software.
+This document describes usage of RDT Architecture Specification MMIO features in the RDT Utility (PQoS) software.
 
 ## References
 
